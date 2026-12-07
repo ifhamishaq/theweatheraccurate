@@ -256,6 +256,9 @@ body:not(.loading) .full-viewport > :nth-child(4) { animation-delay: 0.15s; }
   align-items: center;
   gap: 20px;
   padding: 10px 0 22px;
+  /* Lift the header above the content below so the search dropdown is never painted underneath it */
+  position: relative;
+  z-index: 60;
 }
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
@@ -312,6 +315,12 @@ body:not(.loading) .full-viewport > :nth-child(4) { animation-delay: 0.15s; }
   box-shadow: var(--shadow);
   animation: pop 0.22s var(--ease) both;
   transform-origin: top center;
+  max-height: min(60vh, 340px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* fully opaque: nothing behind the list may show through */
+  background-color: var(--pop);
+  isolation: isolate;
 }
 @keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(0.985); } to { opacity: 1; transform: none; } }
 .dropdown-item {
